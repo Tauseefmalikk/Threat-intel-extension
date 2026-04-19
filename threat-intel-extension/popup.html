@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurTee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-surface: #f8fafc;
+            --brand: #b91c1c;
+            --brand-dark: #7f1d1d;
+            --brand-light: #fef2f2;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-tertiary: #94a3b8;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --safe: #065f46;
+            --safe-bg: #d1fae5;
+            --radius: 6px;
+            --radius-md: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: var(--bg);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 12px;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: var(--brand-dark);
+        }
+
+        .hdr-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hdr-icon {
+            width: 16px;
+            height: 16px;
+            color: #fff;
+            opacity: .9;
+            flex-shrink: 0;
+        }
+
+        .hdr-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: .3px;
+        }
+
+        .hdr-pill {
+            font-size: 10px;
+            color: #fca5a5;
+            background: rgba(255, 255, 255, .1);
+            border: 0.5px solid rgba(255, 255, 255, .15);
+            border-radius: 4px;
+            padding: 2px 7px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-surface);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 9px 6px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            font-family: inherit;
+            transition: color .15s, border-color .15s;
+        }
+
+        .tab:hover {
+            color: var(--brand);
+        }
+
+        .tab.active {
+            color: var(--brand);
+            border-bottom-color: var(--brand);
+            background: var(--bg);
+        }
+
+        .panel {
+            display: none;
+            padding: 14px;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 5px;
+        }
+
+        .iw {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .iw svg {
+            position: absolute;
+            left: 10px;
+            width: 13px;
+            height: 13px;
+            color: var(--text-tertiary);
+            pointer-events: none;
+            transition: color .15s;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px 10px 8px 32px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 12px;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        input:hover {
+            border-color: var(--border-hover);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 2px rgba(185, 28, 28, .12);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            height: 110px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            resize: none;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 2px rgba(185, 28, 28, .12);
+        }
+
+        .btn-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 8px;
+            background: var(--brand);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            letter-spacing: .3px;
+            transition: background .15s, transform .1s;
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-dark);
+        }
+
+        .btn-primary:active {
+            transform: scale(.99);
+        }
+
+        .btn-secondary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 8px;
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background .15s, color .15s, border-color .15s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--brand-light);
+            color: var(--brand);
+            border-color: var(--brand);
+        }
+
+        .btn-ghost {
+            background: none;
+            border: none;
+            color: var(--brand);
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .empty {
+            padding: 28px 16px;
+            text-align: center;
+            color: var(--text-tertiary);
+            font-size: 11px;
+            background: var(--bg-surface);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-md);
+        }
+
+        .empty svg {
+            width: 20px;
+            height: 20px;
+            margin: 0 auto 8px;
+            display: block;
+            color: var(--brand);
+            opacity: .4;
+        }
+
+        .result-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: none;
+        }
+
+        .result-card.active {
+            display: block;
+        }
+
+        .card-accent {
+            height: 3px;
+            background: var(--brand);
+        }
+
+        .card-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-surface);
+        }
+
+        .mono {
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-primary);
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        .badge-danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 0.5px solid rgba(185, 28, 28, .25);
+        }
+
+        .badge-safe {
+            background: var(--safe-bg);
+            color: var(--safe);
+            border: 0.5px solid rgba(6, 95, 70, .2);
+        }
+
+        .badge-unknown {
+            background: #fef9c3;
+            color: #92400e;
+            border: 0.5px solid rgba(146, 64, 14, .25);
+        }
+
+        .card-body {
+            padding: 12px;
+        }
+
+        .meter-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 12px;
+        }
+
+        .meter-num {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--brand);
+            line-height: 1;
+            min-width: 48px;
+        }
+
+        .meter-sub {
+            font-size: 10px;
+            color: var(--text-tertiary);
+            margin-top: 2px;
+        }
+
+        .bar-wrap {
+            flex: 1;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: width .5s ease-out;
+        }
+
+        .bar-danger {
+            background: var(--brand);
+        }
+
+        .bar-safe {
+            background: #059669;
+        }
+
+        .card-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 0 0 12px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .detail-item {
+            background: var(--bg-surface);
+            border-radius: var(--radius);
+            padding: 8px 10px;
+        }
+
+        .detail-label {
+            font-size: 9px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-bottom: 3px;
+        }
+
+        .detail-val {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .bulk-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .prog-wrap {
+            margin-bottom: 12px;
+        }
+
+        .prog-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .prog-txt {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .prog-pct {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--brand);
+        }
+
+        .prog-bar-bg {
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .prog-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--brand);
+            transition: width .3s ease;
+        }
+
+        .sec-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .sec-title {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        .hist-wrap {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .hist-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hist-row:last-child {
+            border-bottom: none;
+        }
+
+        .src-toggle {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-tertiary);
+            padding: 4px 8px;
+            font-size: 9px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.15s ease;
+        }
+
+        .src-toggle.active {
+            background: rgba(185, 28, 28, .08);
+            color: var(--brand);
+            border-color: rgba(185, 28, 28, .2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hdr">
+        <div class="hdr-left">
+            <svg class="hdr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span class="hdr-title">SecurTee</span>
+        </div>
+        <span class="hdr-pill">Threat Intel</span>
+    </header>
+
+    <div class="tabs">
+        <button class="tab active" data-target="analysis">Analysis</button>
+        <button class="tab" data-target="bulk">Bulk</button>
+        <button class="tab" data-target="history">History</button>
+        <button class="tab" data-target="settings">Settings</button>
+    </div>
+
+    <div id="sourceToggleBar" style="padding: 10px 14px 2px;">
+        <div style="font-size:9px; color:var(--text-tertiary); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">Sources to Check</div>
+        <div style="display:flex; gap:6px;">
+            <button class="src-toggle active" data-src="vtApiKey">VirusTotal</button>
+            <button class="src-toggle active" data-src="otxKey">AlienVault</button>
+            <button class="src-toggle active" data-src="abuseKey">AbuseIPDB</button>
+            <button class="src-toggle active" data-src="netDbKey">NetworksDB</button>
+        </div>
+    </div>
+
+    <!-- Analysis -->
+    <div id="analysis" class="panel active">
+        <div class="field">
+            <label for="indicator">Indicator — IP, domain, or hash</label>
+            <div class="iw">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" id="indicator" placeholder="e.g. evil-domain.com" autocomplete="off">
+            </div>
+        </div>
+        <button id="checkBtn" class="btn-primary" style="margin-bottom:12px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Run analysis
+        </button>
+        <div id="result">
+            <div class="empty" id="emptyState">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="16" x2="12" y2="12" />
+                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                Enter an indicator to begin analysis
+            </div>
+            <div id="resultCard" class="result-card">
+                <div class="card-accent"></div>
+                <div class="card-hdr">
+                    <span class="mono" id="resultTarget"></span>
+                    <span class="badge" id="resultBadge"></span>
+                </div>
+                <div class="card-body">
+                    <div class="meter-row">
+                        <div>
+                            <div class="meter-num" id="resultScore">0</div>
+                            <div class="meter-sub" id="resultSubtitle">/ 93 detections</div>
+                        </div>
+                        <div class="bar-wrap">
+                            <div class="bar-fill bar-danger" id="resultBar"></div>
+                        </div>
+                    </div>
+                    <hr class="card-divider">
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">Type</div>
+                            <div class="detail-val" id="dType">—</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Country</div>
+                            <div class="detail-val" id="dCountry">—</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Last seen</div>
+                            <div class="detail-val" id="dLastSeen">—</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Category</div>
+                            <div class="detail-val" id="dCategory">—</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- FIX: detailedResults declared in HTML so JS can cache it on load without createElement -->
+            <div id="detailedResults" style="margin-top:12px"></div>
+        </div>
+    </div>
+
+    <!-- Bulk -->
+    <div id="bulk" class="panel">
+        <div class="field">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+                <label style="margin:0">Indicators — comma or newline separated</label>
+                <button id="extractBtn" class="btn-ghost"> Extract from page</button>
+            </div>
+            <textarea id="bulkIndicators" placeholder="8.8.8.8, google.com, 1.1.1.1"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+            <button id="bulkCheckBtn" class="btn-primary" style="flex:2;margin-bottom:0">Start bulk analysis</button>
+            <button id="cancelBulkBtn" class="btn-secondary" style="flex:1;display:none">Cancel</button>
+        </div>
+        <div id="bulkProgress" class="prog-wrap" style="display:none">
+            <div class="prog-info">
+                <span class="prog-txt" id="progressText">Processing 0/0</span>
+                <span class="prog-pct" id="percentText">0%</span>
+            </div>
+            <div class="prog-bar-bg">
+                <div class="prog-bar-fill" id="progressBar"></div>
+            </div>
+        </div>
+        <div id="bulkResultList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px"></div>
+        <button id="exportCsvBtn" class="btn-secondary" style="display:none">Download CSV report</button>
+    </div>
+
+    <!-- History -->
+    <div id="history" class="panel">
+        <div class="sec-hdr">
+            <span class="sec-title">Session activity</span>
+            <button id="clearHistoryBtn" class="btn-ghost" style="color:var(--text-tertiary)">Clear all</button>
+        </div>
+        <div id="historyList">
+            <div class="empty">No recent activity found</div>
+        </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="panel">
+        <div class="sec-title" style="margin-bottom:12px">API configuration</div>
+        <div class="field">
+            <label for="vtKey">VirusTotal</label>
+            <div class="iw">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                        d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                </svg>
+                <input type="password" id="vtKey" placeholder="API key">
+            </div>
+        </div>
+        <div class="field">
+            <label for="otxKey">AlienVault OTX</label>
+            <div class="iw">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                        d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                </svg>
+                <input type="password" id="otxKey" placeholder="API key">
+            </div>
+        </div>
+        <div class="field">
+            <label for="abuseKey">AbuseIPDB</label>
+            <div class="iw">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                        d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                </svg>
+                <input type="password" id="abuseKey" placeholder="API key">
+            </div>
+        </div>
+        <div class="field">
+            <label for="netDbKey">NetworksDB</label>
+            <div class="iw">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                        d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                </svg>
+                <input type="password" id="netDbKey" placeholder="API key">
+            </div>
+        </div>
+        <button id="saveKeys" class="btn-secondary">Save configuration</button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
